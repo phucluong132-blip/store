@@ -22,7 +22,7 @@ import org.robolectric.annotation.Config
 import java.io.File
 
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [36])
+@Config(sdk = [34])
 class LdpStoreUnitTest {
 
     // 1. Parse apps.json v2 (full fields, missing optional fields, multi-channel, web/windows, broken entry)
