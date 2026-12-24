@@ -58,10 +58,40 @@ jobs:
           fi
           echo "compileSdk phát hiện: $COMPILE_SDK"
 
-          if [ ! -d "$SDK_DIR/platforms/android-${COMPILE_SDK}" ]; then
-            "$SDKMANAGER" "platform-tools" "platforms;android-${COMPILE_SDK}"
+         if [ -d "$SDK_DIR/platforms/android-${COMPILE_SDK}" ] || [ -d "$SDK_DIR/platforms/android-${COMPILE_SDK}.0" ]; then
+            echo "Nền tảng Android ${COMPILE_SDK} đã sẵn sàng trên runner."
           else
-            echo "Nền tảng platforms/android-${COMPILE_SDK} đã sẵn sàng trên runner."
+            if [ ! -d "$SDK_DIR/platform-tools" ]; then
+              "$SDKMANAGER" "platform-tools"
+            fi
+
+            MATCH_PKG=""
+            MATCH_CH="0"
+            for CH in 0 3; do
+              set +o pipefail
+              PKG="$("$SDKMANAGER" --list --channel="$CH" 2>/dev/null | awk '{print $1}' | grep -E "^platforms;android-${COMPILE_SDK}(\.[0-9]+)?$" | sort -V | head -n 1 || true)"
+              set -o pipefail
+              if [ -n "$PKG" ]; then
+                MATCH_PKG="$PKG"
+                MATCH_CH="$CH"
+                break
+              fi
+            done
+
+            if [ -n "$MATCH_PKG" ]; then
+              echo "Tìm thấy gói SDK: $MATCH_PKG (channel=$MATCH_CH)"
+              set +o pipefail
+              yes 2>/dev/null | "$SDKMANAGER" --channel="$MATCH_CH" --licenses >/dev/null || true
+              yes 2>/dev/null | "$SDKMANAGER" --channel="$MATCH_CH" "$MATCH_PKG"
+              set -o pipefail
+            else
+              echo "::warning::Không thấy gói platforms;android-${COMPILE_SDK} (hoặc bản .0) trên channel 0/3."
+              echo "Các gói platforms;android-* hiện có gần nhất:"
+              set +o pipefail
+              "$SDKMANAGER" --list --channel=3 2>/dev/null | awk '{print $1}' | grep -E '^platforms;android-' | sort -u | tail -n 20 || true
+              set -o pipefail
+              echo "Chuyển tiếp cho Gradle tự kiểm tra/tải gói SDK cần thiết."
+            fi
           fi
 
       - name: Verify & prepare Gradle wrapper
