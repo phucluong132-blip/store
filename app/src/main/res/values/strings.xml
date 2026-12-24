@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">LDP Store</string>
+    <string name="tab_discover">Khám phá</string>
+    <string name="tab_updates">Cập nhật</string>
+    <string name="tab_downloads">Tải xuống</string>
+    <string name="tab_settings">Cài đặt</string>
+    <string name="notif_channel_updates">Cập nhật ứng dụng</string>
+    <string name="notif_channel_updates_desc">Thông báo khi có phiên bản mới cho ứng dụng trong kho LDP Store.</string>
+    <string name="notif_updates_title">Có %1$d bản cập nhật mới</string>
+    <string name="notif_updates_body">Nhấn để mở LDP Store và xem chi tiết: %1$s</string>
+</resources>

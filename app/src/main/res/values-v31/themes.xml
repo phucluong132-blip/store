@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.LDPStore" parent="android:Theme.DeviceDefault.NoActionBar">
+        <item name="android:windowBackground">@color/ldp_amoled_bg</item>
+        <item name="android:statusBarColor">@color/ldp_amoled_bg</item>
+        <item name="android:navigationBarColor">@color/ldp_amoled_bg</item>
+        <item name="android:windowSplashScreenBackground">@color/ldp_amoled_bg</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@android:color/transparent</item>
+        <item name="android:windowSplashScreenAnimationDuration">0</item>
+    </style>
+</resources>

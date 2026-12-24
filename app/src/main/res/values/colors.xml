@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ldp_amoled_bg">#FF000000</color>
+    <color name="ldp_icon_bg">#FF0A1416</color>
+    <color name="ldp_accent">#FF2DD4BF</color>
+</resources>

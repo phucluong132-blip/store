@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 2,
+  "storeName": "LDP Store",
+  "updatedAt": "2026-12-24T00:00:00Z",
+  "apps": [
+    {
+      "id": "ldp-vpn",
+      "name": "LDP VPN",
+      "developer": "LDP Studio",
+      "packageName": "com.aistudio.aegisguard.vxkptm",
+      "type": "android_apk",
+      "category": "Công cụ",
+      "shortDescription": "Ứng dụng VPN gọn nhẹ, bảo vệ kết nối trên Android.",
+      "description": "Mô tả chi tiết ứng dụng LDP VPN. Thay URL tải HTTPS và mã SHA-256 thật (64 ký tự hex) do Admin Studio tính từ file APK release.",
+      "featured": true,
+      "bannerUrl": "https://raw.githubusercontent.com/YOUR_USER/YOUR_REPO/main/assets/ldp-vpn-banner.png",
+      "iconUrl": "https://raw.githubusercontent.com/YOUR_USER/YOUR_REPO/main/assets/ldp-vpn-icon.png",
+      "screenshotUrls": [
+        "https://raw.githubusercontent.com/YOUR_USER/YOUR_REPO/main/assets/ldp-vpn-screen-1.png"
+      ],
+      "shareUrl": "https://github.com/YOUR_USER/YOUR_REPO/releases",
+      "supportContact": "https://github.com/YOUR_USER/YOUR_REPO/issues",
+      "tags": ["VPN", "Bảo mật"],
+      "channels": {
+        "stable": {
+          "versionName": "1.2.0",
+          "versionCode": 120,
+          "minSdk": 24,
+          "supportedAbis": ["arm64-v8a", "armeabi-v7a"],
+          "sizeBytes": 18874368,
+          "sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+          "downloadUrl": "https://github.com/YOUR_USER/YOUR_REPO/releases/download/v1.2.0/ldp-vpn-1.2.0.apk",
+          "changelog": "- Cải thiện kết nối\n- Giảm bộ nhớ RAM",
+          "releasedAt": "2026-12-20"
+        },
+        "beta": {
+          "versionName": "1.3.0-beta1",
+          "versionCode": 130,
+          "minSdk": 24,
+          "supportedAbis": ["arm64-v8a", "armeabi-v7a"],
+          "sizeBytes": 19398656,
+          "sha256": "fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210",
+          "downloadUrl": "https://github.com/YOUR_USER/YOUR_REPO/releases/download/v1.3.0-beta1/ldp-vpn-1.3.0-beta1.apk",
+          "changelog": "- Bản thử nghiệm Beta",
+          "releasedAt": "2026-12-23"
+        }
+      },
+      "releases": [
+        {
+          "versionName": "1.1.0",
+          "versionCode": 110,
+          "minSdk": 24,
+          "supportedAbis": ["arm64-v8a", "armeabi-v7a"],
+          "sizeBytes": 17825792,
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "downloadUrl": "https://github.com/YOUR_USER/YOUR_REPO/releases/download/v1.1.0/ldp-vpn-1.1.0.apk",
+          "changelog": "- Bản cũ hỗ trợ lịch sử / rollback",
+          "releasedAt": "2026-11-15"
+        }
+      ]
+    },
+    {
+      "id": "ldp-web-sample",
+      "name": "LDP Web Toolbox [Mẫu]",
+      "developer": "LDP Studio",
+      "packageName": "",
+      "type": "web_app",
+      "category": "Web App",
+      "shortDescription": "Ví dụ mục Web App.",
+      "description": "Mục Web App mở trực tiếp bằng trình duyệt qua HTTPS.",
+      "featured": false,
+      "bannerUrl": "",
+      "iconUrl": "",
+      "screenshotUrls": [],
+      "shareUrl": "https://example.com/web-toolbox",
+      "supportContact": "",
+      "tags": ["Web"],
+      "channels": {
+        "stable": {
+          "versionName": "2.0.0",
+          "versionCode": 200,
+          "minSdk": 21,
+          "supportedAbis": [],
+          "sizeBytes": 0,
+          "sha256": "",
+          "downloadUrl": "https://example.com/web-toolbox",
+          "changelog": "- Phát hành bản web",
+          "releasedAt": "2026-12-18"
+        }
+      },
+      "releases": []
+    },
+    {
+      "id": "ldp-win-sample",
+      "name": "LDP PC Helper [Mẫu]",
+      "developer": "LDP Studio",
+      "packageName": "",
+      "type": "windows_exe",
+      "category": "PC Windows",
+      "shortDescription": "Ví dụ mục Windows (.exe).",
+      "description": "Mục bộ cài Windows .exe lưu vào thư mục Downloads.",
+      "featured": false,
+      "bannerUrl": "",
+      "iconUrl": "",
+      "screenshotUrls": [],
+      "shareUrl": "https://example.com/pc-helper",
+      "supportContact": "",
+      "tags": ["Windows"],
+      "channels": {
+        "stable": {
+          "versionName": "0.9.5",
+          "versionCode": 95,
+          "minSdk": 21,
+          "supportedAbis": [],
+          "sizeBytes": 26214400,
+          "sha256": "",
+          "downloadUrl": "https://example.com/releases/LDP-PC-Helper-0.9.5.exe",
+          "changelog": "- Phát hành bản Windows",
+          "releasedAt": "2026-12-10"
+        }
+      },
+      "releases": []
+    }
+  ]
+}

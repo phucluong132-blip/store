@@ -1,0 +1,6 @@
+{
+  "name": "LDP Store",
+  "description": "Kho ứng dụng gọn nhẹ kiểu F-Droid kết hợp trải nghiệm hiện đại hỗ trợ APK Android, Web App và Windows EXE, kiến trúc Hybrid GitHub JSON + Supabase REST.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
