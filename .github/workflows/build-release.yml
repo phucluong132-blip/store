@@ -103,49 +103,67 @@ jobs:
           chmod +x gradlew
 
       - name: Restore fixed release keystore (my-upload-key.jks)
+        id: keystore_check
         shell: bash
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
           STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
         run: |
           set -euo pipefail
-          MISSING=0
+          if [ -n "${KEY_ALIAS:-}" ]; then
+            EFFECTIVE_ALIAS="$KEY_ALIAS"
+            echo "Đang dùng keyAlias tùy chỉnh từ Secret KEY_ALIAS."
+          else
+            EFFECTIVE_ALIAS="upload"
+            echo "Đang dùng keyAlias mặc định: upload."
+          fi
+          echo "EFFECTIVE_ALIAS=$EFFECTIVE_ALIAS" >> "$GITHUB_ENV"
+
+          MISSING=()
           if [ -z "${KEYSTORE_BASE64:-}" ]; then
-            echo "Lỗi: Thiếu GitHub Secret KEYSTORE_BASE64 (mã hóa base64 của my-upload-key.jks)."
-            MISSING=1
+            MISSING+=("KEYSTORE_BASE64")
           fi
           if [ -z "${STORE_PASSWORD:-}" ]; then
-            echo "Lỗi: Thiếu GitHub Secret STORE_PASSWORD (mật khẩu keystore)."
-            MISSING=1
+            MISSING+=("STORE_PASSWORD")
           fi
           if [ -z "${KEY_PASSWORD:-}" ]; then
-            echo "Lỗi: Thiếu GitHub Secret KEY_PASSWORD (mật khẩu key alias 'upload')."
-            MISSING=1
+            MISSING+=("KEY_PASSWORD")
           fi
-          if [ "$MISSING" -ne 0 ]; then
-            exit 1
+
+          if [ "${#MISSING[@]}" -gt 0 ]; then
+            echo "::warning::Thiếu GitHub Secrets: ${MISSING[*]}. Chuyển sang build Debug chưa ký cố định (LDP-Store-debug-unsigned) và bỏ qua bước phát hành Release."
+            echo "signed=false" >> "$GITHUB_OUTPUT"
+            exit 0
           fi
 
           KEYSTORE_FILE="$GITHUB_WORKSPACE/my-upload-key.jks"
-          printf '%s' "$KEYSTORE_BASE64" | tr -d '\n\r\t ' | base64 --decode > "$KEYSTORE_FILE"
+          if ! printf '%s' "$KEYSTORE_BASE64" | tr -d '\n\r\t ' | base64 --decode > "$KEYSTORE_FILE"; then
+            echo "Lỗi: Không giải mã được KEYSTORE_BASE64 sang $KEYSTORE_FILE."
+            exit 1
+          fi
           if [ ! -s "$KEYSTORE_FILE" ]; then
             echo "Lỗi: Giải mã KEYSTORE_BASE64 thất bại (file my-upload-key.jks rỗng)."
             exit 1
           fi
-          echo "Đã khôi phục my-upload-key.jks thành công (keyAlias cấu hình trong Gradle: upload)."
+          echo "signed=true" >> "$GITHUB_OUTPUT"
+          echo "Đã khôi phục my-upload-key.jks thành công (dung lượng > 0 byte)."
 
       - name: Run Unit Tests & Build Signed Release APK
+        if: steps.keystore_check.outputs.signed == 'true'
         shell: bash
         env:
           KEYSTORE_PATH: ${{ github.workspace }}/my-upload-key.jks
           STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          KEY_ALIAS: ${{ env.EFFECTIVE_ALIAS }}
         run: |
           set -euo pipefail
           ./gradlew :app:testDebugUnitTest :app:assembleRelease --console=plain
 
-      - name: Compute APK SHA-256 checksum
+      - name: Compute Release APK SHA-256 checksum
+        if: steps.keystore_check.outputs.signed == 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -154,6 +172,7 @@ jobs:
           sha256sum "$APK_PATH" | tee app/build/outputs/apk/release/app-release.apk.sha256
 
       - name: Upload Release APK & SHA-256 artifact
+        if: steps.keystore_check.outputs.signed == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: ldp-store-release-apk
@@ -163,7 +182,7 @@ jobs:
           if-no-files-found: error
 
       - name: Publish GitHub Release on version tag
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: steps.keystore_check.outputs.signed == 'true' && startsWith(github.ref, 'refs/tags/v')
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
@@ -177,6 +196,33 @@ jobs:
           else
             gh release create "$TAG" "$APK" "$SUM" --title "$TAG" --generate-notes
           fi
+
+      - name: Run Unit Tests & Build Debug APK (unsigned preview)
+        if: steps.keystore_check.outputs.signed == 'false'
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "::warning::Đang build bản DEBUG thử nghiệm CHƯA KÝ CỐ ĐỊNH (chỉ để test tạm, không dùng để tự cập nhật Store hoặc phát hành Release)."
+          ./gradlew :app:testDebugUnitTest :app:assembleDebug :app:minifyReleaseWithR8 --console=plain
+
+      - name: Compute Debug APK SHA-256 checksum
+        if: steps.keystore_check.outputs.signed == 'false'
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK_PATH="app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK_PATH" || { echo "Lỗi: Không tìm thấy $APK_PATH"; exit 1; }
+          sha256sum "$APK_PATH" | tee app/build/outputs/apk/debug/app-debug.apk.sha256
+
+      - name: Upload Debug APK artifact (unsigned)
+        if: steps.keystore_check.outputs.signed == 'false'
+        uses: actions/upload-artifact@v4
+        with:
+          name: LDP-Store-debug-unsigned
+          path: |
+            app/build/outputs/apk/debug/app-debug.apk
+            app/build/outputs/apk/debug/app-debug.apk.sha256
+          if-no-files-found: error
 
       - name: Xóa kho khóa khỏi trình chạy
         if: always()
