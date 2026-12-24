@@ -58,7 +58,7 @@ jobs:
           fi
           echo "compileSdk phát hiện: $COMPILE_SDK"
 
-         if [ -d "$SDK_DIR/platforms/android-${COMPILE_SDK}" ] || [ -d "$SDK_DIR/platforms/android-${COMPILE_SDK}.0" ]; then
+          if [ -d "$SDK_DIR/platforms/android-${COMPILE_SDK}" ] || [ -d "$SDK_DIR/platforms/android-${COMPILE_SDK}.0" ]; then
             echo "Nền tảng Android ${COMPILE_SDK} đã sẵn sàng trên runner."
           else
             if [ ! -d "$SDK_DIR/platform-tools" ]; then
