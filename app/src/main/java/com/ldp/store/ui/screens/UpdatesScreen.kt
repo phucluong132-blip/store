@@ -51,6 +51,7 @@ fun UpdatesScreen(
     onContinueInstallQueue: () -> Unit,
     onUpdateSingle: (StoreApp) -> Unit,
     onOpenApp: (String) -> Unit,
+    onOpenSettings: () -> Unit,
     onAppClick: (StoreApp) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -182,6 +183,16 @@ fun UpdatesScreen(
                         }
                     }
                 }
+            }
+        } else if (state.catalog.apps.isEmpty()) {
+            item {
+                EmptyStateView(
+                    icon = Icons.Outlined.SystemUpdate,
+                    title = "Chưa có nguồn danh mục apps.json",
+                    subtitle = "Vào Cài đặt để nhập URL HTTPS hoặc dùng Admin Studio để tạo danh mục và kiểm tra cập nhật.",
+                    actionLabel = "Mở Cài đặt",
+                    onAction = onOpenSettings
+                )
             }
         } else {
             item {

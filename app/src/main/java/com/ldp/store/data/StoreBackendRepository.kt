@@ -23,7 +23,7 @@ enum class CatalogSource {
     REMOTE_GITHUB,
     REMOTE_SUPABASE,
     OFFLINE_CACHE,
-    BUNDLED_SAMPLE
+    EMPTY
 }
 
 interface StoreBackendRepository {
@@ -71,12 +71,6 @@ class LocalCatalogCache(private val context: Context) {
     } catch (_: Exception) {
         null
     }
-
-    fun readBundledSample(): String = try {
-        context.assets.open("sample_catalog.json").bufferedReader(Charsets.UTF_8).use { it.readText() }
-    } catch (_: Exception) {
-        """{"schemaVersion":2,"storeName":"LDP Store","apps":[]}"""
-    }
 }
 
 class StaticJsonBackend(
@@ -123,9 +117,7 @@ class StaticJsonBackend(
                 return CatalogLoadResult(cached, CatalogSource.OFFLINE_CACHE, error)
             }
         }
-        val sampleRaw = cache.readBundledSample()
-        val sample = CatalogParser.parseCatalog(sampleRaw).getOrDefault(StoreCatalog())
-        return CatalogLoadResult(sample, CatalogSource.BUNDLED_SAMPLE, error)
+        return CatalogLoadResult(StoreCatalog(), CatalogSource.EMPTY, error)
     }
 
     private fun fetchRemoteJson(url: String): String? {

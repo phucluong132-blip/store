@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "storeName": "LDP Store Test",
+  "updatedAt": "2026-12-24T00:00:00Z",
+  "apps": [
+    {
+      "id": "fixture-apk",
+      "name": "Fixture APK",
+      "developer": "Test Lab",
+      "packageName": "com.example.fixture",
+      "type": "android_apk",
+      "category": "Công cụ",
+      "featured": true,
+      "channels": {
+        "stable": {
+          "versionName": "1.0.0",
+          "versionCode": 10,
+          "minSdk": 23,
+          "supportedAbis": ["arm64-v8a", "armeabi-v7a"],
+          "sizeBytes": 1024000,
+          "sha256": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824",
+          "downloadUrl": "https://example.com/fixture-1.0.0.apk",
+          "releasedAt": "2026-12-24"
+        }
+      },
+      "releases": []
+    }
+  ]
+}

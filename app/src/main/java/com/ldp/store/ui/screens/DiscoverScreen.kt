@@ -75,6 +75,7 @@ fun DiscoverScreen(
     onSearchChange: (String) -> Unit,
     onCategorySelect: (String) -> Unit,
     onRefresh: () -> Unit,
+    onOpenSettings: () -> Unit,
     onAppClick: (StoreApp) -> Unit,
     onQuickAction: (StoreApp, AppActionState) -> Unit,
     modifier: Modifier = Modifier
@@ -129,7 +130,7 @@ fun DiscoverScreen(
                                     CatalogSource.REMOTE_GITHUB -> "Nguồn: GitHub JSON"
                                     CatalogSource.REMOTE_SUPABASE -> "Nguồn: Supabase Cloud"
                                     CatalogSource.OFFLINE_CACHE -> "Bản lưu offline"
-                                    CatalogSource.BUNDLED_SAMPLE -> "Dữ liệu mẫu tích hợp"
+                                    CatalogSource.EMPTY -> "Chưa cấu hình nguồn danh mục"
                                 },
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -246,7 +247,17 @@ fun DiscoverScreen(
                 }
             }
 
-            if (filteredApps.isEmpty()) {
+            if (state.catalog.apps.isEmpty()) {
+                item {
+                    EmptyStateView(
+                        icon = Icons.Outlined.Storefront,
+                        title = "Chưa có nguồn danh mục apps.json",
+                        subtitle = "Vào Cài đặt để nhập URL HTTPS của file apps.json hoặc dùng Admin Studio để tạo danh mục.",
+                        actionLabel = "Mở Cài đặt",
+                        onAction = onOpenSettings
+                    )
+                }
+            } else if (filteredApps.isEmpty()) {
                 item {
                     EmptyStateView(
                         icon = Icons.Outlined.Storefront,

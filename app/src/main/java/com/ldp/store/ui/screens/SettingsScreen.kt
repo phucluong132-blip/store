@@ -62,7 +62,6 @@ import com.ldp.store.ui.StoreUiState
 fun SettingsScreen(
     state: StoreUiState,
     onSaveCatalogUrl: (String) -> Unit,
-    onUseSampleCatalog: () -> Unit,
     onRefreshCatalog: () -> Unit,
     onSaveSupabase: (String, String) -> Unit,
     onAdminSignIn: (String, String) -> Unit,
@@ -152,9 +151,6 @@ fun SettingsScreen(
                     }
                     OutlinedButton(onClick = onRefreshCatalog) {
                         Text("Làm mới")
-                    }
-                    TextButton(onClick = onUseSampleCatalog) {
-                        Text("Dùng dữ liệu mẫu")
                     }
                 }
             }

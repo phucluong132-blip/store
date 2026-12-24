@@ -318,8 +318,8 @@ fun AppDetailScreen(
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
-                        if (!targetRelease?.changelog.isNullOrBlank()) {
-                            val rel = targetRelease!!
+                        val rel = targetRelease
+                        if (rel != null && rel.changelog.isNotBlank()) {
                             Spacer(Modifier.height(4.dp))
                             Text(
                                 text = "Có gì mới (v${rel.versionName})",

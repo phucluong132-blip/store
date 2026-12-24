@@ -309,4 +309,28 @@ class LdpStoreUnitTest {
         assertTrue("Missing REQUEST_INSTALL_PACKAGES", "android.permission.REQUEST_INSTALL_PACKAGES" in perms)
         assertTrue("Missing QUERY_ALL_PACKAGES", "android.permission.QUERY_ALL_PACKAGES" in perms)
     }
+
+    // 7. Verify no sample catalog fallback: returns 0 apps & EMPTY source when no URL and no cache
+    @Test
+    fun staticJsonBackend_withoutUrlOrCache_returnsZeroApps() = kotlinx.coroutines.test.runTest {
+        val context = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.content.Context>()
+        val cacheFile = java.io.File(context.filesDir, "catalog_cache_v2.json")
+        cacheFile.delete()
+        val prefs = com.ldp.store.data.StorePrefs(context).apply { catalogUrl = "" }
+        val backend = com.ldp.store.data.StaticJsonBackend(
+            prefs = prefs,
+            cache = com.ldp.store.data.LocalCatalogCache(context)
+        )
+        val loaded = backend.loadCatalog(forceRefresh = false)
+        assertEquals(com.ldp.store.data.CatalogSource.EMPTY, loaded.source)
+        assertTrue("Expected 0 apps when no URL and no cache exist", loaded.catalog.apps.isEmpty())
+
+        // Also confirm test fixture lives under src/test/resources
+        val fixtureJson = javaClass.classLoader!!.getResourceAsStream("test_catalog_v2.json")!!
+            .bufferedReader(Charsets.UTF_8)
+            .use { it.readText() }
+        val parsedFixture = CatalogParser.parseCatalog(fixtureJson).getOrThrow()
+        assertEquals(1, parsedFixture.apps.size)
+        assertEquals("fixture-apk", parsedFixture.apps[0].id)
+    }
 }

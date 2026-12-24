@@ -52,7 +52,7 @@ data class StoreUiState(
     val isRefreshing: Boolean = false,
     val hasLoadedOnce: Boolean = false,
     val catalog: StoreCatalog = StoreCatalog(),
-    val catalogSource: CatalogSource = CatalogSource.BUNDLED_SAMPLE,
+    val catalogSource: CatalogSource = CatalogSource.EMPTY,
     val statusBanner: String? = null,
     val snackbarMessage: String? = null,
     val searchQuery: String = "",
@@ -323,27 +323,6 @@ class StoreViewModel(application: Application) : AndroidViewModel(application) {
         prefs.catalogUrl = trimmed
         _uiState.update { it.copy(catalogUrl = trimmed) }
         refreshCatalog()
-    }
-
-    fun useBundledSampleCatalog() {
-        prefs.catalogUrl = ""
-        _uiState.update { it.copy(catalogUrl = "") }
-        viewModelScope.launch {
-            val raw = cache.readBundledSample()
-            val parsed = CatalogParser.parseCatalog(raw).getOrDefault(StoreCatalog())
-            val installed = withContext(Dispatchers.IO) { scanner.scanCatalogPackages(parsed.apps) }
-            _uiState.update {
-                it.copy(
-                    catalog = parsed,
-                    catalogSource = CatalogSource.BUNDLED_SAMPLE,
-                    statusBanner = null,
-                    installedMap = installed,
-                    updates = computeUpdates(parsed.apps, installed),
-                    adminDraftApps = parsed.apps
-                )
-            }
-            showMessage("Đã nạp dữ liệu mẫu.")
-        }
     }
 
     fun setDefaultAllowBeta(allow: Boolean) {

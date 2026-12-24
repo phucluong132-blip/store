@@ -202,6 +202,7 @@ private fun LDPStoreRoot(viewModel: StoreViewModel) {
                 onSearchChange = viewModel::setSearchQuery,
                 onCategorySelect = viewModel::setSelectedCategory,
                 onRefresh = viewModel::refreshCatalog,
+                onOpenSettings = { viewModel.selectTab(3) },
                 onAppClick = { viewModel.openAppDetail(it.id) },
                 onQuickAction = { app, action ->
                     val useBeta = (state.defaultAllowBeta || app.id in state.betaEnabledAppIds) && app.beta != null
@@ -230,6 +231,7 @@ private fun LDPStoreRoot(viewModel: StoreViewModel) {
                     if (target != null) viewModel.startDownload(app, target)
                 },
                 onOpenApp = viewModel::openInstalledApp,
+                onOpenSettings = { viewModel.selectTab(3) },
                 onAppClick = { viewModel.openAppDetail(it.id) },
                 modifier = Modifier.padding(innerPadding)
             )
@@ -250,7 +252,6 @@ private fun LDPStoreRoot(viewModel: StoreViewModel) {
             3 -> SettingsScreen(
                 state = state,
                 onSaveCatalogUrl = viewModel::saveCatalogUrl,
-                onUseSampleCatalog = viewModel::useBundledSampleCatalog,
                 onRefreshCatalog = viewModel::refreshCatalog,
                 onSaveSupabase = viewModel::saveSupabaseConfig,
                 onAdminSignIn = viewModel::signInAdmin,
