@@ -30,6 +30,9 @@ android {
       !releaseStorePassword.isNullOrBlank() &&
       !releaseKeyPassword.isNullOrBlank()
 
+  val debugKeystoreFile = rootProject.file("debug.keystore")
+  val hasCustomDebugKeystore = debugKeystoreFile.isFile
+
   signingConfigs {
     create("release") {
       if (hasReleaseSigning) {
@@ -40,10 +43,12 @@ android {
       }
     }
     create("debugConfig") {
-      storeFile = file("${rootDir}/debug.keystore")
-      storePassword = "android"
-      keyAlias = "androiddebugkey"
-      keyPassword = "android"
+      if (hasCustomDebugKeystore) {
+        storeFile = debugKeystoreFile
+        storePassword = "android"
+        keyAlias = "androiddebugkey"
+        keyPassword = "android"
+      }
     }
   }
 
@@ -65,7 +70,11 @@ android {
     debug {
       // Do not remove or modify this signingConfig assignment. It is necessary for Android apps in
       // AI Studio.
-      signingConfig = signingConfigs.getByName("debugConfig")
+      signingConfig = if (hasCustomDebugKeystore) {
+        signingConfigs.getByName("debugConfig")
+      } else {
+        signingConfigs.getByName("debug")
+      }
     }
   }
 
